@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    color-scheme: light;
+
+    /* AUREL brand palette */
+    --aurel-ivory: #f6f2ea;
+    --aurel-surface: #fbf9f5;
+    --aurel-espresso: #302820;
+    --aurel-champagne: #b69a72;
+    --aurel-sand: #e7ded0;
+    --aurel-taupe: #82796d;
+    --aurel-stone: #d5c7b5;
+
+    /* Functional colors */
+    --aurel-text-secondary: #6f665c;
+    --aurel-espresso-hover: #463a2d;
+    --aurel-focus: #94764e;
+
+    --aurel-success: #356b50;
+    --aurel-warning: #93651f;
+    --aurel-error: #a33e35;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    /* Semantic colors */
+    --color-background: var(--aurel-ivory);
+    --color-foreground: var(--aurel-espresso);
+    --color-surface: var(--aurel-surface);
+    --color-muted: var(--aurel-text-secondary);
+
+    /* Brand colors */
+    --color-ivory: var(--aurel-ivory);
+    --color-espresso: var(--aurel-espresso);
+    --color-champagne: var(--aurel-champagne);
+    --color-sand: var(--aurel-sand);
+    --color-taupe: var(--aurel-taupe);
+    --color-stone: var(--aurel-stone);
+
+    /* Interaction and status */
+    --color-hover: var(--aurel-espresso-hover);
+    --color-focus: var(--aurel-focus);
+    --color-success: var(--aurel-success);
+    --color-warning: var(--aurel-warning);
+    --color-error: var(--aurel-error);
+
+    /* Typography */
+    --font-sans: var(--font-aurel-sans);
+    --font-display: var(--font-aurel-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    background: var(--aurel-ivory);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    min-height: 100%;
+    margin: 0;
+    background: var(--aurel-ivory);
+    color: var(--aurel-espresso);
+    font-family: var(--font-aurel-sans), Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: var(--aurel-sand);
+    color: var(--aurel-espresso);
+}
+
+:focus-visible {
+    outline: 2px solid var(--aurel-focus);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
