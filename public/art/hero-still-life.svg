@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1160" viewBox="0 0 1000 1160" fill="none">
+  <defs>
+    <linearGradient id="backdrop" x1="140" y1="0" x2="870" y2="1160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4EEE4"/>
+      <stop offset=".52" stop-color="#E9DECF"/>
+      <stop offset="1" stop-color="#D9C9B6"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="260" y1="130" x2="760" y2="830" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCF9F3"/>
+      <stop offset="1" stop-color="#DED0BF"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="310" y1="200" x2="700" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9D3A6"/>
+      <stop offset=".28" stop-color="#A98145"/>
+      <stop offset=".52" stop-color="#F2DCA9"/>
+      <stop offset=".78" stop-color="#98713E"/>
+      <stop offset="1" stop-color="#D9B979"/>
+    </linearGradient>
+    <linearGradient id="pendant" x1="450" y1="650" x2="550" y2="815" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5E5C5"/>
+      <stop offset=".45" stop-color="#B89258"/>
+      <stop offset="1" stop-color="#76552F"/>
+    </linearGradient>
+    <linearGradient id="cloth" x1="110" y1="720" x2="930" y2="1120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F0E7"/>
+      <stop offset=".55" stop-color="#D8C8B6"/>
+      <stop offset="1" stop-color="#EFE7DC"/>
+    </linearGradient>
+    <filter id="shadow" x="350" y="630" width="300" height="340" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="1160" fill="url(#backdrop)"/>
+  <path d="M178 1160V420C178 226 322 82 500 82C678 82 822 226 822 420V1160H178Z" fill="url(#arch)" opacity=".78"/>
+  <path d="M0 802C190 743 270 793 428 866C580 937 751 930 1000 824V1160H0V802Z" fill="url(#cloth)"/>
+  <path d="M0 895C208 820 322 900 488 976C635 1044 826 1018 1000 935" stroke="#C9B8A4" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M0 1018C210 939 345 1006 511 1068C670 1128 849 1093 1000 1030" stroke="#FCF8F0" stroke-opacity=".8" stroke-width="7"/>
+  <path d="M224 172C220 412 305 570 487 691C669 570 780 409 776 172" stroke="#8A704B" stroke-opacity=".2" stroke-width="11"/>
+  <path d="M218 166C220 413 307 563 500 682C693 563 780 413 782 166" stroke="url(#gold)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M232 166C235 404 320 552 500 667C680 552 765 404 768 166" stroke="#F8E7C3" stroke-opacity=".75" stroke-width="1.6"/>
+  <ellipse cx="500" cy="820" rx="112" ry="38" fill="#6F5436" opacity=".23" filter="url(#shadow)"/>
+  <path d="M477 675C477 657 523 657 523 675L523 706H477V675Z" fill="url(#gold)"/>
+  <circle cx="500" cy="767" r="77" fill="url(#pendant)"/>
+  <circle cx="500" cy="767" r="63" stroke="#F8E9C9" stroke-opacity=".85" stroke-width="2"/>
+  <circle cx="500" cy="767" r="47" fill="#E8D8BD" stroke="#947344" stroke-width="3"/>
+  <circle cx="500" cy="767" r="34" fill="#F9F4E9"/>
+  <path d="M474 741C486 731 508 729 524 740" stroke="white" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="472" cy="721" r="6" fill="#FFF8E9" opacity=".9"/>
+  <path d="M103 304C155 374 150 489 129 564" stroke="#FFF9F0" stroke-opacity=".45" stroke-width="3"/>
+  <path d="M858 256C832 364 861 457 895 512" stroke="#FFF9F0" stroke-opacity=".45" stroke-width="3"/>
+  <text x="500" y="1098" text-anchor="middle" fill="#82796D" font-family="Georgia,serif" font-size="16" letter-spacing="8">A U R E L  /  0 0 1</text>
+</svg>

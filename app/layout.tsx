@@ -6,11 +6,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: env.siteUrl,
   title: {
-    default: "AUREL — Jewelry, thoughtfully selected",
+    default: "AUREL — Jewellery, thoughtfully selected",
     template: "%s | AUREL",
   },
   description:
-    "Discover AUREL's considered collection of jewelry. Explore necklaces, earrings, rings and bracelets.",
+    "Discover AUREL: a considered edit of sculptural forms and everyday jewellery essentials.",
   applicationName: "AUREL",
 };
 
