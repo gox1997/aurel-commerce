@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AUREL
 
-## Getting Started
+AUREL is an independently developed jewelry-commerce application focused on a refined customer experience and reliable commerce workflows.
 
-First, run the development server:
+The project is being built as a production-minded learning project. Its architecture, security controls, and operational capabilities will be introduced incrementally and verified as they are implemented. It is not currently a production commerce service.
+
+## Current foundation
+
+- Next.js 16 App Router
+- React 19
+- TypeScript with strict mode
+- Tailwind CSS 4
+- Turbopack CSS integration
+- pnpm package management
+- AUREL Ivory & Champagne design tokens
+- Self-hosted font delivery through `next/font`
+
+## Development requirements
+
+- Node.js 26 LTS
+- pnpm 12.26.0
+
+Install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install --frozen-lockfile
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Start the development server:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+## Quality checks
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm lint
+pnpm typecheck
+pnpm build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Or run all three:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+pnpm check
+```
 
-## Deploy on Vercel
+GitHub Actions runs lint, type checking, and the production build on pushes and pull requests targeting `main`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+app/
+  fonts.ts
+  globals.css
+  layout.tsx
+  page.tsx
+public/
+.github/
+  workflows/
+    ci.yml
+```
+
+The application currently contains the branded foundation page. Catalogue, customer accounts, cart, checkout, inventory, administration, database integration, and payment processing are planned capabilities—not implemented features.
+
+## Engineering principles
+
+- Keep pricing, stock, authorization, and order state authoritative on the server.
+- Enforce data access at the database layer as well as in application code.
+- Never store payment card data in application storage.
+- Validate untrusted input at system boundaries.
+- Treat payment provider webhooks as untrusted, retryable events and process them idempotently.
+- Add automated tests alongside each critical business capability.
+- Keep secrets out of source control and browser bundles.
+
+## Project status
+
+**Foundation stage.** The current milestone establishes the application shell, brand styling, and continuous integration. Further capabilities will be added in small, reviewable increments.
