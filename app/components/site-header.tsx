@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 
 const navigation = [
-  { href: "#collection", label: "The collection" },
-  { href: "#story", label: "Our story" },
+  { href: "/shop", label: "The collection" },
+  { href: "/#story", label: "Our story" },
 ];
 
 export function SiteHeader() {
@@ -25,31 +26,31 @@ export function SiteHeader() {
       <div className="mx-auto grid max-w-[1440px] grid-cols-3 items-center px-5 py-4 sm:px-8 lg:px-12">
         <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
           {navigation.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-[11px] tracking-[0.08em] text-muted transition-colors duration-200 hover:text-espresso"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <a
-          href="#top"
+        <Link
+          href="/"
           aria-label="AUREL home"
           className="col-start-2 justify-self-center font-display text-[27px] leading-none tracking-[0.2em] text-espresso sm:text-[30px]"
         >
           AUREL
-        </a>
+        </Link>
 
         <div className="hidden justify-self-end md:block">
-          <a
-            href="#collection"
+          <Link
+            href="/shop"
             className="inline-flex min-h-10 items-center border-b border-champagne px-1 text-[10px] tracking-[0.16em] text-espresso transition-colors hover:border-espresso"
           >
             DISCOVER THE EDIT
-          </a>
+          </Link>
         </div>
 
         <button
@@ -85,7 +86,7 @@ export function SiteHeader() {
         >
           <div className="mx-auto flex max-w-[1440px] flex-col">
             {navigation.map((item, index) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={closeMenu}
@@ -95,7 +96,7 @@ export function SiteHeader() {
                 <span aria-hidden="true" className="font-sans text-sm text-champagne">
                   0{index + 1}
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
         </nav>

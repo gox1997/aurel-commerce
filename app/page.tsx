@@ -1,40 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ProductCard } from "./components/product-card";
+import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
-
-const featuredPieces = [
-  {
-    number: "01",
-    name: "The Solis Pendant",
-    category: "Necklaces",
-    description: "A quiet focal point, designed to be worn close.",
-    image: "/art/solis-pendant.svg",
-    alt: "Illustration of a sculptural gold pendant on a warm ivory background",
-  },
-  {
-    number: "02",
-    name: "The Forma Hoops",
-    category: "Earrings",
-    description: "Softly sculpted shapes with a considered presence.",
-    image: "/art/forma-hoops.svg",
-    alt: "Illustration of a pair of sculptural gold hoop earrings with pearl details",
-  },
-  {
-    number: "03",
-    name: "The Contour Ring",
-    category: "Rings",
-    description: "An expressive silhouette in its simplest form.",
-    image: "/art/contour-ring.svg",
-    alt: "Illustration of a sculptural gold ring with an oval champagne stone",
-  },
-  {
-    number: "04",
-    name: "The Line Bracelet",
-    category: "Bracelets",
-    description: "A delicate detail for the everyday.",
-    image: "/art/line-bracelet.svg",
-    alt: "Illustration of a fine gold bracelet with a small central charm",
-  },
-];
+import { products } from "@/lib/catalog.mjs";
 
 const values = [
   {
@@ -91,21 +60,21 @@ export default function Home() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <a
-                href="#collection"
+              <Link
+                href="/shop"
                 className="inline-flex min-h-12 items-center justify-center bg-espresso px-7 text-[10px] font-medium tracking-[0.17em] text-ivory transition-colors duration-200 hover:bg-hover focus-visible:outline-offset-4"
               >
                 EXPLORE THE COLLECTION
-              </a>
-              <a
-                href="#story"
+              </Link>
+              <Link
+                href="/#story"
                 className="inline-flex min-h-12 items-center gap-2 text-[10px] tracking-[0.14em] text-espresso transition-colors hover:text-champagne"
               >
                 OUR POINT OF VIEW
                 <span aria-hidden="true" className="text-base leading-none">
                   ↗
                 </span>
-              </a>
+              </Link>
             </div>
 
             <div className="mt-16 hidden items-center gap-4 border-t border-stone pt-5 sm:flex lg:mt-24">
@@ -158,38 +127,26 @@ export default function Home() {
                   Pieces to keep close.
                 </h2>
               </div>
-              <p className="max-w-[310px] text-sm leading-7 text-muted">
-                A first look at the forms and details that define the AUREL point of view.
-              </p>
+              <div className="max-w-[340px]">
+                <p className="text-sm leading-7 text-muted">
+                  A first look at the forms and details that define the AUREL point of
+                  view.
+                </p>
+                <Link
+                  href="/shop"
+                  className="mt-4 inline-flex items-center gap-2 text-[10px] tracking-[0.15em] text-espresso transition-colors hover:text-champagne"
+                >
+                  VIEW THE FULL EDIT
+                  <span aria-hidden="true" className="text-sm">
+                    ↗
+                  </span>
+                </Link>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-6">
-              {featuredPieces.map((piece) => (
-                <article key={piece.number} className="min-w-0">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-sand">
-                    <Image
-                      src={piece.image}
-                      alt={piece.alt}
-                      fill
-                      sizes="(max-width: 639px) 46vw, (max-width: 1023px) 44vw, 22vw"
-                      className="object-cover"
-                    />
-                    <span className="absolute top-3 left-3 text-[9px] tracking-[0.15em] text-taupe sm:top-4 sm:left-4">
-                      {piece.number}
-                    </span>
-                  </div>
-                  <div className="pt-4">
-                    <p className="text-[9px] tracking-[0.16em] text-taupe">
-                      {piece.category.toUpperCase()}
-                    </p>
-                    <h3 className="mt-2 font-display text-[21px] leading-tight text-espresso sm:text-[25px]">
-                      {piece.name}
-                    </h3>
-                    <p className="mt-2 max-w-[230px] text-[11px] leading-5 text-muted sm:text-xs">
-                      {piece.description}
-                    </p>
-                  </div>
-                </article>
+              {products.map((product) => (
+                <ProductCard key={product.slug} product={product} />
               ))}
             </div>
 
@@ -271,45 +228,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-stone bg-ivory">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-12">
-          <div>
-            <a
-              href="#top"
-              aria-label="AUREL, back to top"
-              className="font-display text-3xl tracking-[0.2em] text-espresso"
-            >
-              AUREL
-            </a>
-            <p className="mt-3 text-[9px] tracking-[0.17em] text-taupe">
-              OBJECTS OF BEAUTY / EVERYDAY RITUALS
-            </p>
-          </div>
-
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-7 gap-y-3">
-            <a
-              href="#collection"
-              className="text-[10px] tracking-[0.12em] text-muted transition-colors hover:text-espresso"
-            >
-              THE COLLECTION
-            </a>
-            <a
-              href="#story"
-              className="text-[10px] tracking-[0.12em] text-muted transition-colors hover:text-espresso"
-            >
-              OUR STORY
-            </a>
-            <a
-              href="#top"
-              className="text-[10px] tracking-[0.12em] text-muted transition-colors hover:text-espresso"
-            >
-              BACK TO TOP
-            </a>
-          </nav>
-
-          <p className="text-[9px] tracking-[0.1em] text-taupe">© AUREL</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

@@ -75,17 +75,26 @@ GitHub Actions runs formatting, lint, type checking, unit tests, and the product
 ```text
 app/
   components/
+    product-card.tsx
+    site-footer.tsx
     site-header.tsx
+  products/
+    [slug]/
+      page.tsx
+  shop/
+    page.tsx
   fonts.ts
   globals.css
   layout.tsx
   page.tsx
 lib/
+  catalog.mjs
   env-schema.mjs
   env.ts
 public/
   art/
 tests/
+  catalog.test.mjs
   env-schema.test.mjs
 .github/
   workflows/
@@ -94,7 +103,7 @@ tests/
 
 ## Current product status
 
-The current storefront is an editorial UI prototype with responsive navigation, a brand-led homepage and original vector concept artwork. The artwork is illustrative rather than product photography. Product listings are presentation concepts only: live catalogue data, prices, stock, product detail routes, cart, checkout, customer accounts, administration, database integration and payment processing are not implemented yet.
+The storefront includes an editorial homepage, a browseable concept catalogue and statically generated product-study routes. Product content is a local presentation dataset, and the original SVG artwork is illustrative rather than product photography. The application does not currently have live catalogue persistence, confirmed product specifications, prices, stock, cart, checkout, customer accounts, administration, database integration or payment processing.
 
 ## Engineering principles
 
@@ -108,4 +117,4 @@ The current storefront is an editorial UI prototype with responsive navigation, 
 
 ## Project status
 
-**Foundation and storefront prototype stage.** Continue building in small, reviewable increments. Do not treat visual prototype content as a live commerce catalogue.
+**Storefront and concept catalogue stage.** Continue building in small, reviewable increments. Do not treat visual prototype content as a live commerce catalogue.
