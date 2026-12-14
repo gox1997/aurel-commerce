@@ -12,6 +12,7 @@ The project is being built as a production-minded learning project. Its architec
 - Tailwind CSS 4
 - Turbopack CSS integration
 - pnpm package management
+- Zod-based environment validation
 - AUREL Ivory & Champagne design tokens
 - Self-hosted font delivery through `next/font`
 
@@ -26,6 +27,12 @@ Install dependencies:
 pnpm install --frozen-lockfile
 ```
 
+Create your local environment file:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
 Start the development server:
 
 ```bash
@@ -34,21 +41,35 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Environment configuration
+
+The current application uses one environment variable:
+
+| Variable | Purpose | Requirement |
+| --- | --- | --- |
+| `SITE_URL` | Canonical site URL used as the metadata base for absolute URLs. | Optional in development and tests; required for production builds and runtime. |
+
+Use `http://localhost:3000` locally. Set `SITE_URL` to the canonical public HTTPS origin in the deployment environment.
+
+Environment values are validated at the server boundary. Invalid URLs and missing production configuration fail with an actionable error. `SITE_URL` is deliberately not prefixed with `NEXT_PUBLIC_`, because the current app only needs it while generating server-side metadata. Never place secrets in `NEXT_PUBLIC_` variables.
+
 ## Quality checks
 
 ```bash
+pnpm format:check
 pnpm lint
 pnpm typecheck
+pnpm test
 pnpm build
 ```
 
-Or run all three:
+Or run the application checks:
 
 ```bash
 pnpm check
 ```
 
-GitHub Actions runs lint, type checking, and the production build on pushes and pull requests targeting `main`.
+GitHub Actions runs formatting, lint, type checking, unit tests, and the production build on pushes and pull requests targeting `main`.
 
 ## Project structure
 
@@ -58,7 +79,11 @@ app/
   globals.css
   layout.tsx
   page.tsx
-public/
+lib/
+  env-schema.mjs
+  env.ts
+tests/
+  env-schema.test.mjs
 .github/
   workflows/
     ci.yml
@@ -78,4 +103,4 @@ The application currently contains the branded foundation page. Catalogue, custo
 
 ## Project status
 
-**Foundation stage.** The current milestone establishes the application shell, brand styling, and continuous integration. Further capabilities will be added in small, reviewable increments.
+**Foundation stage.** The current milestone establishes the application shell, brand styling, environment validation, and continuous integration. Further capabilities will be added in small, reviewable increments.

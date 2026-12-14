@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { env } from "@/lib/env";
 import { aurelDisplay, aurelSans } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: env.siteUrl,
   title: {
     default: "AUREL — Jewelry, thoughtfully selected",
     template: "%s | AUREL",
