@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="0" x2="730" y2="1000" gradientUnits="userSpaceOnUse"><stop stop-color="#F7F1E8"/><stop offset="1" stop-color="#DDD0BF"/></linearGradient>
+    <linearGradient id="gold" x1="270" y1="140" x2="540" y2="770" gradientUnits="userSpaceOnUse"><stop stop-color="#F1DDAF"/><stop offset=".4" stop-color="#A47A43"/><stop offset=".65" stop-color="#F3DDA9"/><stop offset="1" stop-color="#977041"/></linearGradient>
+    <filter id="shadow" x="220" y="630" width="360" height="280"><feGaussianBlur stdDeviation="19"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <ellipse cx="400" cy="800" rx="160" ry="42" fill="#6E5439" opacity=".17" filter="url(#shadow)"/>
+  <path d="M254 0C250 270 284 430 400 579C516 430 550 270 546 0" stroke="#977344" stroke-opacity=".18" stroke-width="10"/>
+  <path d="M260 0C260 264 296 422 400 565C504 422 540 264 540 0" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M386 560C386 539 414 539 414 560V598H386V560Z" fill="url(#gold)"/>
+  <circle cx="400" cy="710" r="104" fill="url(#gold)"/>
+  <circle cx="400" cy="710" r="88" stroke="#F8E8C8" stroke-width="3"/>
+  <circle cx="400" cy="710" r="68" fill="#EBDCC5" stroke="#937045" stroke-width="3"/>
+  <circle cx="400" cy="710" r="49" fill="#F9F5EC"/>
+  <path d="M363 674C380 658 410 654 434 668" stroke="white" stroke-opacity=".85" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="361" cy="654" r="7" fill="#FFF9EA"/>
+  <text x="400" y="936" text-anchor="middle" fill="#82796D" font-family="Georgia,serif" font-size="15" letter-spacing="6">THE SOLIS PENDANT</text>
+</svg>

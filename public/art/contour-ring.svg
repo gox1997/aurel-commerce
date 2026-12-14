@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="110" y1="0" x2="730" y2="1000" gradientUnits="userSpaceOnUse"><stop stop-color="#F6F0E7"/><stop offset="1" stop-color="#DED1C0"/></linearGradient>
+    <linearGradient id="gold" x1="240" y1="410" x2="590" y2="735" gradientUnits="userSpaceOnUse"><stop stop-color="#F5E2B8"/><stop offset=".3" stop-color="#A47A45"/><stop offset=".55" stop-color="#F4DDA7"/><stop offset="1" stop-color="#8B6538"/></linearGradient>
+    <linearGradient id="stone" x1="340" y1="245" x2="480" y2="435" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF9EB"/><stop offset=".48" stop-color="#DCC8A6"/><stop offset="1" stop-color="#9E835E"/></linearGradient>
+    <filter id="shadow" x="180" y="550" width="440" height="300"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <ellipse cx="400" cy="705" rx="188" ry="58" fill="#705438" opacity=".18" filter="url(#shadow)"/>
+  <ellipse cx="400" cy="632" rx="174" ry="103" transform="rotate(-11 400 632)" stroke="#8B6538" stroke-opacity=".22" stroke-width="49"/>
+  <ellipse cx="400" cy="620" rx="174" ry="103" transform="rotate(-11 400 620)" stroke="url(#gold)" stroke-width="39"/>
+  <path d="M315 510C316 433 343 361 400 318C457 361 484 433 485 510" stroke="url(#gold)" stroke-width="31" stroke-linecap="round"/>
+  <path d="M337 462C348 403 371 363 400 341C429 363 452 403 463 462" stroke="#F8E6BE" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+  <path d="M345 309L400 234L455 309L400 391L345 309Z" fill="url(#stone)" stroke="url(#gold)" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M400 250L400 376M356 310H444" stroke="#FFF9E9" stroke-opacity=".64" stroke-width="3"/>
+  <path d="M374 267L400 250L426 267" stroke="white" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+  <text x="400" y="936" text-anchor="middle" fill="#82796D" font-family="Georgia,serif" font-size="15" letter-spacing="6">THE CONTOUR RING</text>
+</svg>

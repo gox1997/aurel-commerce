@@ -12,9 +12,10 @@ The project is being built as a production-minded learning project. Its architec
 - Tailwind CSS 4
 - Turbopack CSS integration
 - pnpm package management
-- Zod-based environment validation
+- Zod-based server environment validation
 - AUREL Ivory & Champagne design tokens
 - Self-hosted font delivery through `next/font`
+- GitHub Actions quality pipeline
 
 ## Development requirements
 
@@ -73,21 +74,36 @@ GitHub Actions runs formatting, lint, type checking, unit tests, and the product
 
 ```text
 app/
+  components/
+    product-card.tsx
+    site-footer.tsx
+    site-header.tsx
+  products/
+    [slug]/
+      page.tsx
+  shop/
+    page.tsx
   fonts.ts
   globals.css
   layout.tsx
   page.tsx
 lib/
+  catalog.mjs
   env-schema.mjs
   env.ts
+public/
+  art/
 tests/
+  catalog.test.mjs
   env-schema.test.mjs
 .github/
   workflows/
     ci.yml
 ```
 
-The application currently contains the branded foundation page. Catalogue, customer accounts, cart, checkout, inventory, administration, database integration, and payment processing are planned capabilities—not implemented features.
+## Current product status
+
+The storefront includes an editorial homepage, a browseable concept catalogue and statically generated product-study routes. Product content is a local presentation dataset, and the original SVG artwork is illustrative rather than product photography. The application does not currently have live catalogue persistence, confirmed product specifications, prices, stock, cart, checkout, customer accounts, administration, database integration or payment processing.
 
 ## Engineering principles
 
@@ -101,4 +117,4 @@ The application currently contains the branded foundation page. Catalogue, custo
 
 ## Project status
 
-**Foundation stage.** The current milestone establishes the application shell, brand styling, environment validation, and continuous integration. Further capabilities will be added in small, reviewable increments.
+**Storefront and concept catalogue stage.** Continue building in small, reviewable increments. Do not treat visual prototype content as a live commerce catalogue.
