@@ -45,9 +45,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The current application uses one environment variable:
 
-| Variable | Purpose | Requirement |
-| --- | --- | --- |
-| `SITE_URL` | Canonical site URL used as the metadata base for absolute URLs. | Optional in development and tests; required for production builds and runtime. |
+- `SITE_URL`: The canonical site URL used as the metadata base for absolute URLs. It is optional in development and tests, but required for production builds and runtime.
 
 Use `http://localhost:3000` locally. Set `SITE_URL` to the canonical public HTTPS origin in the deployment environment.
 
