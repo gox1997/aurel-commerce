@@ -1,0 +1,15 @@
+# Dependencies and generated output
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# Generated and package-manager files
+next-env.d.ts
+*.tsbuildinfo
+pnpm-lock.yaml
+
+# Local environment files
+.env*
+!.env.example
