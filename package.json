@@ -9,6 +9,8 @@
     "lint": "eslint",
     "typegen": "next typegen",
     "typecheck": "pnpm typegen && tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "check": "pnpm lint && pnpm typecheck && pnpm build"
   },
   "dependencies": {
