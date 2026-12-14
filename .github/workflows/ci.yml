@@ -51,5 +51,10 @@ jobs:
       - name: Generate route types and check TypeScript
         run: pnpm typecheck
 
+      - name: Run unit tests
+        run: pnpm test
+
       - name: Build production application
         run: pnpm build
+        env:
+          SITE_URL: https://aurel.example
