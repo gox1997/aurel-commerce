@@ -58,3 +58,30 @@ jobs:
         run: pnpm build
         env:
           SITE_URL: https://aurel.example
+
+  database:
+    name: Supabase migrations and RLS
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.8.0
+
+      - name: Validate local Supabase configuration
+        run: supabase config validate
+
+      - name: Start local Supabase stack
+        run: supabase start
+
+      - name: Run database and RLS tests
+        run: supabase test db
+
+      - name: Stop local Supabase stack
+        if: always()
+        run: supabase stop --no-backup
